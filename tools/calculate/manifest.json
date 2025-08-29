@@ -1,0 +1,12 @@
+{
+  "name": "calculate",
+  "description": "Calculate a + b.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "a": { "description": "The first number", "type": "number" },
+      "b": { "description": "The second number", "type": "number" }
+    },
+    "required": ["a", "b"]
+  }
+}

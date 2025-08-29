@@ -1,0 +1,27 @@
+{
+  "name": "juli",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/embium/juli#readme",
+  "bugs": {
+    "url": "https://github.com/embium/juli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/embium/juli.git"
+  },
+  "license": "MIT",
+  "author": "Michael Mooney",
+  "workspaces": [
+    "packages/frontend",
+    "packages/backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:frontend\" \"npm:dev:backend\"",
+    "dev:frontend": "npm run dev --workspace=packages/frontend",
+    "dev:backend": "npm run dev --workspace=packages/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
