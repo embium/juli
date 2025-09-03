@@ -1,5 +1,6 @@
 import { registry } from '@/tools';
-import { jsonSchema, tool as aiTool, ToolSet } from 'ai';
+import { dynamicTool, jsonSchema, tool, ToolSet } from 'ai';
+import { executeToolByName } from '@/lib/tools';
 
 export { registry } from './registry.gen';
 export type { ToolRegistryEntry, ToolManifest, ToolModule } from './types';
@@ -9,12 +10,16 @@ export function buildTools() {
   for (const entry of registry) {
     if (!entry.manifest.parameters) continue;
     const schema = jsonSchema(entry.manifest.parameters);
-    toolSet[entry.name] = aiTool({
+    toolSet[entry.manifest.name] = tool({
       description: entry.manifest.description,
       inputSchema: schema,
-      execute: async (args: any) => {
-        const mod = await entry.importFn();
-        return mod.default.execute(args);
+      execute: async (args) => {
+        try {
+          return await executeToolByName(entry.name, args);
+        } catch (error) {
+          console.error('Error executing tool:', error);
+          throw error;
+        }
       },
     });
   }

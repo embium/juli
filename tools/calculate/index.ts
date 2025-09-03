@@ -4,10 +4,10 @@ export default {
       a: number;
       b: number;
     };
-    if (!a || typeof a !== 'number') {
+    if (typeof a !== 'number') {
       throw new Error('calculate: "a" (number) is required');
     }
-    if (!b || typeof b !== 'number') {
+    if (typeof b !== 'number') {
       throw new Error('calculate: "b" (number) is required');
     }
     const result = a + b;

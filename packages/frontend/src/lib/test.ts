@@ -1,24 +1,25 @@
-import { OpenRouterService } from './openrouter';
-import { buildTools } from '../tools';
-
-const openRouterService = new OpenRouterService(
-  process.env.OPENROUTER_API_KEY!
-);
+import { buildTools } from '@/tools';
+import { getModel } from './utils/registry';
+import { generateText } from './generateText';
 
 export async function test() {
+  const initialUser = [
+    {
+      role: 'user' as const,
+      content: [
+        {
+          type: 'text' as const,
+          text: 'Calculate 13294324+1231234 using the calculate tool and give me the result.',
+        },
+      ],
+    },
+  ];
+
   const tools = buildTools();
 
-  const chat = await openRouterService.createChatCompletion(
-    'moonshotai/kimi-k2:free',
-    [
-      {
-        role: 'user',
-        content:
-          'You are required to calculate 100+119291 using the calculate tool, nothing else!',
-      },
-    ],
-    undefined,
-    tools
-  );
-  console.log(chat);
+  const model = getModel('openai-compatible:moonshotai/kimi-k2:free');
+  const result = await generateText(model, initialUser, tools, (chunk) => {
+    console.log(chunk);
+  });
+  console.log(result);
 }

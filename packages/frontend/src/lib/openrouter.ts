@@ -147,7 +147,7 @@ async function processResponse(
         id: chunk.toolCallId,
         function: {
           name: chunk.toolName,
-          arguments: JSON.stringify(chunk.args),
+          arguments: chunk.args,
         },
       };
     } else if (chunk.type === 'error') {
